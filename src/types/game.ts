@@ -7,7 +7,9 @@ export interface Room {
   status: RoomStatus;
   player_order: string[];
   current_turn: number;
+  turn_offset: number;
   max_turns: number;
+  next_room_code: string | null;
   created_at: string;
 }
 
@@ -26,7 +28,6 @@ export interface GenerateTurnRequest {
   turnNumber: number;
   playerName: string;
   prompt: string;
-  previousImageUrl?: string | null;
 }
 
 export interface GenerateTurnResponse {
