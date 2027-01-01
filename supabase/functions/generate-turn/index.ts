@@ -716,7 +716,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
       previousImageUrl = prevTurn.image_url;
     }
 
-    const isMock = (Deno.env.get('MOCK_AI') ?? 'true').toLowerCase() === 'true';
+    const mockAiEnv = Deno.env.get('MOCK_AI')?.trim().toLowerCase();
+    const isMock = mockAiEnv
+      ? mockAiEnv === 'true'
+      : !Deno.env.get('GEMINI_API_KEY')?.trim();
 
     let imageBytes: Uint8Array;
     let contentType: string;
